@@ -1,5 +1,6 @@
 type suit = Heart | Diamond | Club | Spade;;
-type card = Two | Three | Four | Five | Six | Seven | Eight | Nine | Ten | Jack | Queen | King | Ace;;
+(*type card with 2 length string, first string is suit, second is number*)
+type card = string;;
 
 let validSuit suit = 
   match suit with
@@ -10,21 +11,18 @@ let validSuit suit =
   | _ -> false;;
 
 let validCard card =
-  match card with
-  | "2" -> true
-  | "3" -> true
-  | "4" -> true
-  | "5" -> true
-  | "6" -> true
-  | "7" -> true
-  | "8" -> true
-  | "9" -> true
-  | "10" -> true
-  | "J" -> true
-  | "Q" -> true
-  | "K" -> true
-  | "A" -> true
-  | _ -> false;;
+  if String.length card = 2 then
+    let suit = String.sub card 0 1 in
+      let num = String.sub card 1 1 in
+      if validSuit suit then
+        if num = "A" || num = "2" || num = "3" || num = "4" || num = "5" || num = "6" || num = "7" || num = "8" || num = "9" || num = "T" || num = "J" || num = "Q" || num = "K" then
+          true
+        else
+          false
+      else
+        false
+  else 
+    false;;
 
 let parseSuit suit =
   match suit with
@@ -35,18 +33,27 @@ let parseSuit suit =
   | _ -> failwith "Invalid suit";;
 
 let parseCard card =
-  match card with
-  | "2" -> Two
-  | "3" -> Three
-  | "4" -> Four
-  | "5" -> Five
-  | "6" -> Six
-  | "7" -> Seven
-  | "8" -> Eight
-  | "9" -> Nine
-  | "T" -> Ten
-  | "J" -> Jack
-  | "Q" -> Queen
-  | "K" -> King
-  | "A" -> Ace
-  | _ -> failwith "Invalid card";;
+  if validCard card then
+    let suit = String.sub card 0 1 in
+      let num = String.sub card 1 1 in
+      let suit = parseSuit suit in
+        let num = 
+          match num with
+          | "A" -> 1
+          | "2" -> 2
+          | "3" -> 3
+          | "4" -> 4
+          | "5" -> 5
+          | "6" -> 6
+          | "7" -> 7
+          | "8" -> 8
+          | "9" -> 9
+          | "T" -> 10
+          | "J" -> 11
+          | "Q" -> 12
+          | "K" -> 13
+          | _ -> failwith "Invalid number" in
+          (suit,num)
+  else
+    failwith "Invalid card";;
+  
