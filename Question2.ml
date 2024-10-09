@@ -1,6 +1,5 @@
 type suit = Heart | Diamond | Club | Spade;;
-(*type card with 2 length string, first string is suit, second is number*)
-type card = string;;
+type card = (suit*string);;
 
 let validSuit suit = 
   match suit with
@@ -11,18 +10,15 @@ let validSuit suit =
   | _ -> false;;
 
 let validCard card =
-  if String.length card = 2 then
-    let suit = String.sub card 0 1 in
-      let num = String.sub card 1 1 in
-      if validSuit suit then
+  let suit = String.sub card 1 1 in
+    if validSuit suit then
+      let num = String.sub card 0 1 in
         if num = "A" || num = "2" || num = "3" || num = "4" || num = "5" || num = "6" || num = "7" || num = "8" || num = "9" || num = "T" || num = "J" || num = "Q" || num = "K" then
           true
         else
           false
-      else
-        false
-  else 
-    false;;
+    else
+      false;;
 
 let parseSuit suit =
   match suit with
@@ -34,8 +30,8 @@ let parseSuit suit =
 
 let parseCard card =
   if validCard card then
-    let suit = String.sub card 0 1 in
-      let num = String.sub card 1 1 in
+    let suit = String.sub card 1 1 in
+      let num = String.sub card 0 1 in
       let suit = parseSuit suit in
         let num = 
           match num with
@@ -56,4 +52,9 @@ let parseCard card =
           (suit,num)
   else
     failwith "Invalid card";;
-  
+
+(* suit option -> card list -> int *)
+let winner trump cards =
+  match cards with
+  | [] -> failwith "No cards"
+  | h::t -> parseCard h;;
